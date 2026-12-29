@@ -1,0 +1,49 @@
+/*
+1. BRUTE FORCE:
+For every index, calculate the sum of elements
+on the left and right separately.
+If both sums are equal, return that index.
+
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+
+2. OPTIMAL APPROACH:
+First calculate the total sum of the array.
+Initialize leftSum as 0.
+For every index, calculate rightSum using:
+
+rightSum = totalSum - leftSum - nums[i]
+
+If leftSum equals rightSum, return the current index.
+Otherwise, update leftSum by adding nums[i].
+
+Time Complexity: O(n)
+- Two traversals of the array.
+
+Space Complexity: O(1)
+- Only two extra variables are used.
+
+Key Concept:
+Prefix Sum + Running Sum.
+
+Interview Tip:
+Right Sum = Total Sum - Left Sum - Current Element.
+*/
+class Solution {
+public:
+    int pivotIndex(vector<int>& nums) {
+        int totsum=0;
+        int lsum=0;
+        int rsum=0;
+        for(int i=0;i<nums.size();i++)
+          totsum+=nums[i];        
+        for(int i=0;i<nums.size();i++)
+        {
+           rsum=totsum-lsum-nums[i];
+           if(lsum==rsum)
+            return i;
+           lsum+=nums[i];
+        }
+        return -1;
+    }
+};
